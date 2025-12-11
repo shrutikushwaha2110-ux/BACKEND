@@ -1,0 +1,10 @@
+{
+  "name": "spendsmart-frontend",
+  "version": "1.0.0",
+  "description": "SpendSmart - Personal Expense Tracker Frontend",
+  "main": "index.html",
+  "scripts": {
+    "dev": "node -e \"const http = require('http'); const fs = require('fs'); const path = require('path'); const server = http.createServer((req, res) => { const filePath = path.join(__dirname, req.url === '/' ? 'index.html' : req.url); const ext = path.extname(filePath); const contentType = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' }[ext] || 'application/octet-stream'; try { const content = fs.readFileSync(filePath); res.writeHead(200, { 'Content-Type': contentType }); res.end(content); } catch { res.writeHead(404); res.end('Not Found'); } }); server.listen(3000, '0.0.0.0', () => console.log('Frontend running on http://localhost:3000')); \"",
+    "serve": "python -m http.server 3000"
+  }
+}
